@@ -212,10 +212,15 @@
             const newsGrid = document.getElementById('news-grid');
 
             try {
-                const response = await fetch('../servidor/api/noticias.php');
+                const response = await fetch('/oliveplus/servidor/api/noticias.php');
+
+                if (!response.ok) {
+                    throw new Error(`Error HTTP ${response.status}: ${response.statusText}`);
+                }
+
                 const data = await response.json();
 
-                if (!data.success || !data.noticias || data.noticias.length === 0) {
+                if (!data.success || !Array.isArray(data.noticias) || data.noticias.length === 0) {
                     newsGrid.innerHTML = '<div class="news-empty"><p>📰 No hay noticias disponibles en este momento. ¡Vuelve pronto!</p></div>';
                     return;
                 }
@@ -228,8 +233,12 @@
                         year: 'numeric' 
                     }).toUpperCase();
 
-                    const imagenHTML = noticia.imagen 
-                        ? `<img src="../${noticia.imagen}" alt="${escapeHtml(noticia.titulo)}" class="news-card-image">`
+                    const imagenPath = noticia.imagen ? noticia.imagen.replace(/^\/+/, '').replace(/^servidor\//, '') : '';
+                    const imagenSrc = imagenPath
+                        ? `/oliveplus/servidor/${imagenPath}`
+                        : '';
+                    const imagenHTML = imagenSrc
+                        ? `<img src="${imagenSrc}" alt="${escapeHtml(noticia.titulo)}" class="news-card-image">`
                         : '<div class="news-card-no-image">📰</div>';
 
                     const noticiaLink = noticia.enlace ? escapeHtml(noticia.enlace) : '#';

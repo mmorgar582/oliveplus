@@ -30,23 +30,19 @@ document.addEventListener('DOMContentLoaded', function() {
                 return;
             }
 
-            // // Validar que el nombre tenga al menos 3 caracteres
-            // if (nombre.length < 3) {
-            //     divMensaje.innerHTML = '<div class="mensaje mensaje-error">El nombre debe tener al menos 3 caracteres.</div>';
-            //     return;
-            // }
+            // Validar que el nombre tenga al menos 3 caracteres
+            if (nombre.length < 3) {
+              divMensaje.innerHTML = '<div class="mensaje mensaje-error">El nombre debe tener al menos 3 caracteres.</div>';
+               return;
+             }
 
-            // // Validar que la contrasena tenga al menos 6 caracteres
-            // if (contraseña.length < 6) {
-            //     divMensaje.innerHTML = '<div class="mensaje mensaje-error">La contrasena debe tener al menos 6 caracteres.</div>';
-            //     return;
-            // }
+        
 
-            // // Validar que las contrasenas coincidan
-            // if (contraseña !== confirmarContraseña) {
-            //     divMensaje.innerHTML = '<div class="mensaje mensaje-error">Las contraseñas no coinciden.</div>';
-            //     return;
-            // }
+           // Validar que las contrasenas coincidan
+             if (contraseña !== confirmarContraseña) {
+             divMensaje.innerHTML = '<div class="mensaje mensaje-error">Las contraseñas no coinciden.</div>';
+                return;
+            }
 
             try {
                 // Enviar los datos al servidor

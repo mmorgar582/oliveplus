@@ -64,7 +64,6 @@ try {
                 </div>
                 <div class="topbar-actions">
                     <span class="topbar-welcome">Hola, <?= htmlspecialchars($user['nombre']) ?></span>
-                    <button id="viewRenewalsBtn" class="btn btn-outline-primary me-2">Ver renovaciones</button>
                     <a href="../logout.php" class="btn btn-secondary">Cerrar sesión</a>
                 </div>
             </header>
@@ -72,7 +71,7 @@ try {
             <main class="admin-content">
                 <section class="admin-panel-header mb-4">
                     <h2>Responde preguntas de usuarios</h2>
-                    <p>Hazlo desde el mismo estilo administrativo, con acceso solo a ver y responder consultas.</p>
+                   
                 </section>
 
                 <section class="admin-card mb-4">

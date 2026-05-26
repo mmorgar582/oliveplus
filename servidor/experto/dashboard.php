@@ -69,7 +69,6 @@ try {
             <main class="admin-content">
                 <section class="admin-panel-header mb-4">
                     <h2>Responde preguntas de usuarios</h2>
-                    <p>Hazlo desde el mismo estilo administrativo, con acceso solo a ver y responder consultas.</p>
                 </section>
 
                 <section class="admin-card mb-4">

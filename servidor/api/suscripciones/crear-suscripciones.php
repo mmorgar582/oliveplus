@@ -1,4 +1,10 @@
 <?php
+
+
+ini_set('display_errors', 1);
+error_reporting(E_ALL);
+
+header('Content-Type: application/json; charset=utf-8');
 header('Content-Type: application/json; charset=utf-8');
 header('Access-Control-Allow-Origin: *');
 header('Access-Control-Allow-Methods: POST, OPTIONS');
@@ -23,7 +29,7 @@ if (!$user) {
     exit;
 }
 
-$// Los usuarios pueden suscribirse. La logica de rol se aplicara despues.
+// Los usuarios pueden suscribirse. La logica de rol se aplicara despues.
 $userRole = $user['rol'] ?? 'registrado';
 
 $body = file_get_contents('php://input');

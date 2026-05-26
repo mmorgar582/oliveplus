@@ -71,10 +71,6 @@ $countSubscriptions = $pdo->query("SELECT COUNT(*) AS total FROM suscripciones")
                     </article>
                 </div>
 
-                <section class="admin-section admin-section--notice">
-                    <h3>Preparado para CRUD</h3>
-                    <p>La arquitectura está pensada para añadir editores, formularios y paneles de gestión progresivos sin rediseñar la estética actual.</p>
-                </section>
             </main>
         </div>
     </div>

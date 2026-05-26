@@ -7,6 +7,22 @@ document.addEventListener('DOMContentLoaded', () => {
   const authMessage = document.getElementById('soilAuthMessage');
   const fechaInput = document.getElementById('analisisFecha');
   let userAllowed = false;
+  let saveLocked = false;
+
+  function getLocalDateString() {
+    const today = new Date();
+    const year = today.getFullYear();
+    const month = String(today.getMonth() + 1).padStart(2, '0');
+    const day = String(today.getDate()).padStart(2, '0');
+    return `${year}-${month}-${day}`;
+  }
+
+  function setAnalysisDate() {
+    if (!fechaInput) return;
+    if (!fechaInput.value) {
+      fechaInput.value = getLocalDateString();
+    }
+  }
 
   function readForm() {
     const data = {
@@ -106,13 +122,20 @@ document.addEventListener('DOMContentLoaded', () => {
         </div>
       </div>
     `;
-    saveBtn.disabled = false;
+    saveBtn.disabled = saveLocked;
     saveBtn.dataset.analisis = JSON.stringify({...data, tipo: tipo});
   }
 
   // Formatea la fecha de vencimiento del analisis en formato espanol.
   function getExpirationDate(fecha) {
-    const current = new Date(fecha);
+    if (!fecha) return 'Fecha no disponible';
+
+    const [year, month, day] = fecha.split('-').map(Number);
+    if (!year || !month || !day) return 'Fecha no disponible';
+
+    const current = new Date(year, month - 1, day);
+    if (Number.isNaN(current.getTime())) return 'Fecha no disponible';
+
     current.setMonth(current.getMonth() + 3);
     return current.toLocaleDateString('es-ES');
   }
@@ -165,6 +188,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const allowedRoles = ['registrado', 'plus'];
     userAllowed = user && allowedRoles.includes(user.rol);
     if (!user) {
+      saveLocked = true;
       showAuthMessage('Sólo usuarios registrados y Olive Plus pueden realizar este análisis. Por favor, inicia sesión o regístrate.', 'info');
       calculateBtn.disabled = true;
       saveBtn.disabled = true;
@@ -172,12 +196,14 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     if (!userAllowed) {
+      saveLocked = true;
       showAuthMessage('Los administradores y expertos no pueden solicitar análisis de suelo aquí. Usa una cuenta registrada o Plus.', 'warning');
       calculateBtn.disabled = true;
       saveBtn.disabled = true;
       return;
     }
 
+    saveLocked = false;
     hideAuthMessage();
     calculateBtn.disabled = false;
     saveBtn.disabled = true;
@@ -186,10 +212,13 @@ document.addEventListener('DOMContentLoaded', () => {
   async function refreshSaveAvailability() {
     const status = await checkSaveAllowed();
     if (status.allowed === false) {
+      saveLocked = true;
       saveBtn.disabled = true;
       showAuthMessage(`Ya tienes un análisis guardado. Podrás guardar el siguiente a partir del ${status.nextAllowedDate}.`, 'warning');
       return false;
     }
+
+    saveLocked = false;
     hideAuthMessage();
     return true;
   }
@@ -237,6 +266,8 @@ document.addEventListener('DOMContentLoaded', () => {
       saveBtn.textContent = 'Guardado';
       saveBtn.classList.remove('btn-registro');
       saveBtn.classList.add('btn-primary-carousel');
+      saveBtn.disabled = true;
+      await refreshSaveAvailability();
     } else {
       saveBtn.disabled = false;
       saveBtn.textContent = 'Guardar análisis';
@@ -247,11 +278,19 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   async function initialize() {
+    setAnalysisDate();
     const session = await fetchSession();
     updateAuthorization(session && session.success ? session.usuario : null);
     if (session && session.success && userAllowed) {
       await refreshSaveAvailability();
     }
+  }
+
+  const soilAnalysisModal = document.getElementById('soilAnalysisModal');
+  if (soilAnalysisModal) {
+    soilAnalysisModal.addEventListener('shown.bs.modal', () => {
+      setAnalysisDate();
+    });
   }
 
   initialize();

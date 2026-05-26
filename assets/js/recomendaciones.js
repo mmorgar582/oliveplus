@@ -7,6 +7,30 @@ document.addEventListener('DOMContentLoaded', () => {
     const recommendationsModal = new bootstrap.Modal(recommendationsModalEl);
     const contentEl = document.getElementById('recommendationsContent');
     const alertEl = document.getElementById('recommendationsAlert');
+    const currentPath = window.location.pathname.replace(/\/[^/]+$/, '');
+    const appRootPath = currentPath.endsWith('/paginas') || currentPath.endsWith('/pages')
+        ? currentPath.replace(/\/(paginas|pages)$/, '')
+        : currentPath;
+    const normalizedRootPath = appRootPath.endsWith('/') ? appRootPath : `${appRootPath}/`;
+    const siteRoot = new URL(normalizedRootPath || '/', window.location.origin).href;
+
+    function buildPublicUrl(relativePath) {
+        if (!relativePath) return '';
+
+        const cleanedPath = relativePath.trim().replace(/\\/g, '/');
+        if (/^https?:\/\//i.test(cleanedPath)) return cleanedPath;
+
+        const normalizedPath = cleanedPath.replace(/^\/+/, '');
+        const rootPrefixed = normalizedPath.startsWith('oliveplus/')
+            ? normalizedPath.replace(/^oliveplus\//, '')
+            : normalizedPath;
+
+        const finalPath = rootPrefixed.startsWith('servidor/uploads/')
+            ? rootPrefixed
+            : rootPrefixed.replace(/^uploads\//, 'servidor/uploads/');
+
+        return new URL(finalPath, siteRoot).href;
+    }
 
     openBtn.addEventListener('click', async (e) => {
         e.preventDefault();
@@ -15,7 +39,8 @@ document.addEventListener('DOMContentLoaded', () => {
         recommendationsModal.show();
 
         try {
-            const res = await fetch('../servidor/api/productos_recomendados.php');
+            const apiUrl = new URL('../servidor/api/productos_recomendados.php', window.location.href).href;
+            const res = await fetch(apiUrl);
             const data = await res.json();
             if (!data.success) throw new Error('No se pudieron cargar los productos');
 
@@ -36,11 +61,14 @@ document.addEventListener('DOMContentLoaded', () => {
             // Dibuja categorias
             const html = Object.keys(grouped).map(cat => {
                 const items = grouped[cat].map(prod => {
-                    const img = prod.imagen ? `<img src="../${prod.imagen}" alt="${escapeHtml(prod.nombre)}" class="recommendation-card-image">` : `<div class="recommendation-card-image">`;
+                    const imageUrl = buildPublicUrl(prod.imagen);
+                    const img = imageUrl
+                        ? `<img src="${imageUrl}" alt="${escapeHtml(prod.nombre)}" class="recommendation-card-image">`
+                        : `<div class="recommendation-card-image"></div>`;
                     const tiendaBtn = prod.enlace_externo ? `<a href="${escapeHtml(prod.enlace_externo)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary-carousel">Ir a tienda</a>` : '';
                     return `
                         <div class="recommendation-card">
-                            ${prod.imagen ? `<div>${img}</div>` : `<div class="recommendation-card-image"></div>`}
+                            ${imageUrl ? `<div>${img}</div>` : `<div class="recommendation-card-image"></div>`}
                             <div class="recommendation-card-body">
                                 <div>
                                     <div class="recommendation-card-title">${escapeHtml(prod.nombre)}</div>

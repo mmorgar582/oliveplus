@@ -55,7 +55,7 @@ async function showResponsesModal() {
     if (!data.auth) {
         body.innerHTML = '';
         alertEl.classList.remove('d-none');
-        alertEl.classList.remove('alert-danger');
+        alertEl.classList.remove('alert-warning');
         alertEl.classList.add('alert-info');
         alertEl.textContent = 'Debes iniciar sesión con una cuenta registrada o Plus para ver tus respuestas.';
         return;

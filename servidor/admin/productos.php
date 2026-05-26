@@ -18,7 +18,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
         $filename = uniqid('producto_', true) . '.' . strtolower($extension);
         $targetPath = $uploadDir . '/' . $filename;
         if (move_uploaded_file($imageFile['tmp_name'], $targetPath)) {
-            $imagePath = 'uploads/productos/' . $filename;
+            $imagePath = '/servidor/uploads/productos/' . $filename;
         }
     }
 

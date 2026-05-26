@@ -61,6 +61,19 @@ document.addEventListener('DOMContentLoaded', () => {
 
 // Anadido: manejador para mostrar renovaciones (suscripciones activas)
 // Nota: soy junior, la presentacion en el modal es basica
+function formatearFechaVisibleJs(valor) {
+  if (!valor || valor === '0000-00-00') {
+    return 'Sin fecha';
+  }
+
+  const fecha = new Date(String(valor).replace(' ', 'T'));
+  if (Number.isNaN(fecha.getTime())) {
+    return 'Sin fecha';
+  }
+
+  return fecha.toLocaleDateString('es-ES');
+}
+
 document.addEventListener('DOMContentLoaded', () => {
   const viewRenewalsBtn = document.getElementById('viewRenewalsBtn');
   if (viewRenewalsBtn) {
@@ -97,8 +110,8 @@ document.addEventListener('DOMContentLoaded', () => {
               <small class="text-muted">${escapeHtml(r.email)}</small>
             </div>
             <div class="text-end">
-              <small class="d-block">Inicio: ${escapeHtml(r.fecha_inicio)}</small>
-              <small class="d-block">Fin: ${escapeHtml(r.fecha_fin)}</small>
+              <small class="d-block">Inicio: ${escapeHtml(formatearFechaVisibleJs(r.fecha_inicio))}</small>
+              <small class="d-block">Fin: ${escapeHtml(formatearFechaVisibleJs(r.fecha_fin))}</small>
             </div>
           </div>`);
         });
