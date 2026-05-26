@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sobre Nosotros - Olive Plus</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" crossorigin="anonymous">
+    <link rel="stylesheet" href="../assets/css/global.css">
+    <link rel="stylesheet" href="../assets/css/index.css">
+    <style>
+        /* Seccion Quienes somos */
+        /* Nota: soy junior, intento dejar el estilo claro pero puedo mejorar esto */
+        .quienes-somos {
+            padding: 5rem 0;
+            background: #f7f2e7;
+        }
+
+        .quienes-somos-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        
+
+        .quienes-somos-highlight {
+            background: linear-gradient(135deg, rgba(93, 122, 43, 0.08), rgba(190, 169, 130, 0.12));
+            border-left: 4px solid #5d7a2b;
+            padding: 1.5rem;
+            border-radius: 12px;
+            margin-top: 2rem;
+        }
+
+        .quienes-somos-image {
+            position: relative;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(47, 61, 38, 0.1);
+        }
+
+        .quienes-somos-image img {
+            width: 100%;
+            height: auto;
+            aspect-ratio: 4/3;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.7s ease;
+        }
+
+        .quienes-somos-image:hover img {
+            transform: scale(1.05);
+        }
+
+        /* Seccion Mision y textos quienes somos */
+        .mision-section {
+            padding: 5rem 0;
+            background: #ffffff;
+        }
+
+        .mision-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .mision-image {
+            position: relative;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(47, 61, 38, 0.1);
+        }
+
+        .mision-image img {
+            width: 100%;
+            height: auto;
+            aspect-ratio: 4/3;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.7s ease;
+        }
+
+        .mision-image:hover img {
+            transform: scale(1.05);
+        }
+
+        /* Estilo uniforme para todos los encabezados y parrafos */
+        body {
+            color: #253028;
+        }
+
+        h2 {
+            font-size: clamp(2rem, 4vw, 2.8rem);
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            margin-bottom: 1.5rem;
+            color: inherit;
+        }
+
+        p {
+            font-size: 1.125rem;
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+            color: inherit;
+        }
+
+        .mision-values {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+       
+
+        .value-item {
+            padding: 1.5rem;
+            background: rgba(93, 122, 43, 0.06);
+            border-radius: 12px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .value-item:hover {
+            background: rgba(93, 122, 43, 0.12);
+            transform: translateY(-4px);
+        }
+
+        .value-item h4 {
+            font-weight: 700;
+            color: #5d7a2b;
+            margin-bottom: 0.5rem;
+        }
+
+        .value-item p {
+            font-size: 0.95rem;
+            color: #5c6c53;
+            margin: 0;
+            line-height: 1.6;
+        }
+
+        /* Estadisticas */
+        .stats-section {
+            padding: 5rem 0;
+            background: linear-gradient(135deg, #2f3d26 0%, #3d4a3a 100%);
+            color: #ffffff;
+        }
+
+        .stats-title {
+            font-size: clamp(2rem, 4vw, 2.8rem);
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 3rem;
+            letter-spacing: -0.02em;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+        }
+
+        .stat-card {
+            text-align: center;
+            padding: 2rem;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 16px;
+            transition: all 0.3s ease;
+        }
+
+        .stat-card:hover {
+            background: rgba(255, 255, 255, 0.12);
+            transform: translateY(-4px);
+        }
+
+        .stat-number {
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            font-weight: 700;
+            color: #bba672;
+            line-height: 1;
+        }
+
+        .stat-label {
+            font-size: 1rem;
+            color: rgba(255, 255, 255, 0.85);
+            margin-top: 1rem;
+        }
+
+        /* Equipo */
+        .team-section {
+            padding: 5rem 0;
+            background: #f7f2e7;
+        }
+
+        .team-title {
+            font-size: clamp(2rem, 4vw, 2.8rem);
+            font-weight: 700;
+            color: #253028;
+            text-align: center;
+            margin-bottom: 1rem;
+            letter-spacing: -0.02em;
+        }
+
+        .team-subtitle {
+            font-size: 1.1rem;
+            color: #5c6c53;
+            text-align: center;
+            margin-bottom: 3rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .team-member {
+            background: #ffffff;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 12px 28px rgba(47, 61, 38, 0.06);
+            transition: all 0.3s ease;
+            border: 1px solid rgba(93, 122, 43, 0.1);
+        }
+
+        .team-member:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 24px 48px rgba(47, 61, 38, 0.12);
+        }
+
+        .team-member-image {
+            width: 100%;
+            height: 280px;
+            background: linear-gradient(135deg, rgba(93, 122, 43, 0.1), rgba(190, 169, 130, 0.1));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            color: rgba(93, 122, 43, 0.3);
+        }
+
+        .team-member-info {
+            padding: 1.5rem;
+            text-align: center;
+        }
+
+        .team-member-name {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #253028;
+            margin-bottom: 0.5rem;
+        }
+
+        .team-member-role {
+            font-size: 0.95rem;
+            color: #5d7a2b;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .team-member-bio {
+            font-size: 0.9rem;
+            color: #5c6c53;
+            line-height: 1.6;
+        }
+
+        /* CTA Final */
+        .cta-final {
+            padding: 4rem 0;
+            background: linear-gradient(135deg, rgba(93, 122, 43, 0.95), rgba(47, 61, 38, 0.95));
+            color: #ffffff;
+            text-align: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .cta-final h2 {
+            font-size: clamp(1.8rem, 4vw, 2.6rem);
+            font-weight: 700;
+            margin-bottom: 1rem;
+            letter-spacing: -0.02em;
+        }
+
+        .cta-final p {
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto 2rem;
+            opacity: 0.95;
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .quienes-somos-content,
+            .mision-content {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+           
+            .mision-values {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .stats-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 1.5rem;
+            }
+
+            .mision-values {
+                grid-template-columns: 1fr;
+            }
+
+
+          
+        }
+
+        @media (max-width: 576px) {
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+        
+            .team-member-image {
+                height: 200px;
+                font-size: 3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-custom">
+        <div class="container-fluid px-4 px-lg-5">
+
+            <!-- LOGO -->
+            <a class="navbar-brand d-flex align-items-center gap-2" href="index.html">
+                <img src="../src/logo/logoOlivePlus.png" alt="Olive Plus Logo" class="navbar-brand-logo">
+            </a>
+
+            <!-- BOTON MOVIL -->
+            <button class="navbar-toggler" type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#navbarNav">
+
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <!-- MENU -->
+            <div class="collapse navbar-collapse" id="navbarNav">
+
+                <!-- LINKS CENTRO -->
+                <ul class="navbar-nav mx-auto">
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="index.html">Inicio</a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link active" href="sobreNosotros.html">Sobre Nosotros</a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="servicios.html">Servicios</a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="noticias.html">Noticias</a>
+                        </li>
+
+                        <!-- enlace Contacto eliminado: no existe la pagina de contacto -->
+
+                </ul>
+
+                <!-- BOTONES DERECHA -->
+                <div class="d-flex align-items-center gap-3">
+
+                    <a class="btn-login" href="login.html">
+                        Iniciar sesión
+                    </a>
+
+                    <a class="btn-registro" href="registro.html">
+                        Registro
+                    </a>
+
+                </div>
+
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    
+    <section class="page-hero" style="background-image: url('../src/slide/slide1.jfif');">
+        <div class="page-hero-content">
+            <h1 class="page-hero-title">Sobre Olive Plus</h1>
+            <p class="page-hero-description">Conoce la historia, misión y valores de la plataforma que revoluciona la agricultura de olivo.</p>
+        </div>
+    </section>
+
+    <!-- Quienes somos -->
+    <section class="quienes-somos">
+        <div class="container-fluid px-4 px-lg-5">
+            <div class="quienes-somos-content">
+                <div>
+                    <h2>Quiénes somos</h2>
+                    <p>
+                        Olive Plus es una iniciativa innovadora nacida de la visión de transformar la agricultura de olivo mediante tecnología moderna y conocimiento experto. Nuestro equipo está formado por agricultores, ingenieros agrícolas y profesionales tecnológicos comprometidos con mejorar la calidad de vida de los agricultores.
+                    </p>
+                    <p>
+                        Con años de experiencia en el sector olivarero y una profunda comprensión de los retos que enfrentan los agricultores, hemos desarrollado una plataforma integral que combina análisis de suelo, asesoramiento experto y herramientas de gestión agrícola.
+                    </p>
+                    <div class="quienes-somos-highlight">
+                        <strong style="color: #5d7a2b;">Compromiso:</strong> Mejorar la producción y sostenibilidad de cada olivar, empoderando a los agricultores con información y herramientas de calidad.
+                    </div>
+                </div>
+                <div class="quienes-somos-image">
+                    <img src="../src/slide/slide2.jpg" alt="Equipo Olive Plus">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mision -->
+    <section class="mision-section">
+        <div class="container-fluid px-4 px-lg-5">
+            <div class="mision-content">
+                <div class="mision-image">
+                    <img src="../src/slide/slide3.jpg" alt="Nuestra misión">
+                </div>
+                <div class="mision-text">
+                    <h2>Nuestra misión</h2>
+                    <p>
+                        Proporcionar a los agricultores de olivo una plataforma moderna, accesible y eficaz que les permita tomar decisiones informadas, optimizar su producción y conectar con expertos en el sector.
+                    </p>
+                    <p>
+                        Creemos que la tecnología agrícola debe ser inclusiva, asequible y diseñada específicamente para las necesidades reales de los olivareros.
+                    </p>
+
+                    <div class="mision-values">
+                        <div class="value-item">
+                            <h4>🌱 Sostenibilidad</h4>
+                            <p>Promovemos prácticas agrícolas responsables con el medio ambiente.</p>
+                        </div>
+                        <div class="value-item">
+                            <h4>🎯 Precisión</h4>
+                            <p>Datos exactos para decisiones más inteligentes en cada cultivo.</p>
+                        </div>
+                        <div class="value-item">
+                            <h4>🤝 Comunidad</h4>
+                            <p>Conectamos agricultores con profesionales y otros productores.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Estadisticas -->
+    <section class="stats-section">
+        <div class="container-fluid px-4 px-lg-5">
+            <h2 class="stats-title">Nuestros números hablan por sí mismos</h2>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number">40.000+</div>
+                    <div class="stat-label">Agricultores activos</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">150+</div>
+                    <div class="stat-label">Expertos colaboradores</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">50.000+</div>
+                    <div class="stat-label">Parcelas analizadas</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">4.5★</div>
+                    <div class="stat-label">Valoración promedio</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Equipo -->
+    <section class="team-section">
+        <div class="container-fluid px-4 px-lg-5">
+            <h2 class="team-title">Equipo fundador</h2>
+            <p class="team-subtitle">Profesionales apasionados por la innovación agrícola y comprometidos con tu éxito</p>
+
+            <div class="team-grid">
+                <div class="team-member">
+                    <div class="team-member-image">👨‍💼</div>
+                    <div class="team-member-info">
+                        <div class="team-member-name">Carlos Ruiz</div>
+                        <div class="team-member-role">CEO & Fundador</div>
+                        <div class="team-member-bio">Ingeniero agrónomo con 15 años de experiencia en olivicultura moderna.</div>
+                    </div>
+                </div>
+                <div class="team-member">
+                    <div class="team-member-image">👩‍💻</div>
+                    <div class="team-member-info">
+                        <div class="team-member-name">María García</div>
+                        <div class="team-member-role">CTO & Desarrollo</div>
+                        <div class="team-member-bio">Desarrolladora full-stack especializada en soluciones agrotech.</div>
+                    </div>
+                </div>
+                <div class="team-member">
+                    <div class="team-member-image">👨‍🔬</div>
+                    <div class="team-member-info">
+                        <div class="team-member-name">Juan López</div>
+                        <div class="team-member-role">Director técnico</div>
+                        <div class="team-member-bio">Experto en análisis de suelos y recomendaciones agrícolas.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Final -->
+    <section class="cta-final">
+        <div class="container-fluid px-4 px-lg-5">
+            <h2>Únete a la comunidad Olive Plus</h2>
+            <p>Comienza hoy mismo a optimizar tu cultivo de olivo con herramientas modernas y asesoramiento de expertos.</p>
+            <div class="d-flex gap-3 justify-content-center flex-wrap">
+                <a href="registro.html" class="btn btn-primary-carousel">Registrarse gratis</a>
+                <a href="index.html" class="btn btn-secondary-carousel">Volver al inicio</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer placeholder (loaded from paginas/footer.html) -->
+    <div id="site-footer"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../assets/js/navbar.js"></script>
+    <script src="../assets/js/footer-loader.js"></script>
+</body>
+</html>

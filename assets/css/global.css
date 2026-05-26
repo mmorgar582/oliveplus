@@ -1,0 +1,480 @@
+:root {
+    --olive: #5d7a2b;
+    --olive-dark: #4f6c25;
+    --olive-soft: #f7f3e6;
+    --nav-text: #2f3d26;
+    --nav-link-hover: #49672d;
+    --bg: #f4efe3;
+    --surface: #ffffff;
+    --shadow: rgba(47, 61, 38, 0.12);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--bg);
+    color: var(--nav-text);
+    overflow-x: hidden;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+main,
+.page-main {
+    flex: 1;
+    padding-top: 6.5rem;
+}
+
+@media (max-width: 992px) {
+    main,
+    .page-main {
+        padding-top: 5.5rem;
+    }
+}
+
+@media (max-width: 576px) {
+    main,
+    .page-main {
+        padding-top: 4.5rem;
+    }
+}
+
+footer.footer {
+    width: 100%;
+}
+
+a,
+a:link,
+a:visited,
+a:hover,
+a:focus,
+a:active {
+    text-decoration: none !important;
+    text-decoration-line: none !important;
+    color: inherit;
+}
+
+button,
+input,
+textarea,
+select {
+    font: inherit;
+}
+
+/* Navbar */
+
+.navbar-custom {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1100;
+    background: rgba(247, 242, 230, 0.98);
+    backdrop-filter: blur(12px);
+    transition: background-color 0.4s ease, box-shadow 0.4s ease, padding 0.4s ease;
+    padding: 1rem 0 1.2rem;
+}
+
+/* Navbar al hacer scroll */
+.navbar-custom.scrolled {
+    background-color: rgba(247, 242, 230, 0.98);
+    box-shadow: 0 18px 40px rgba(47, 61, 38, 0.14);
+    padding: 0.9rem 0 1rem;
+}
+
+/* Espaciado lateral */
+.navbar-custom .container-fluid {
+    padding-left: 3rem;
+    padding-right: 3rem;
+}
+
+.navbar-custom .navbar-brand {
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: #2f3d26 !important;
+    font-size: 1.15rem;
+}
+
+.navbar-custom .nav-link {
+    color: #2f3d26 !important;
+    font-weight: 500;
+    transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.navbar-custom .nav-link:hover,
+.navbar-custom .nav-link:focus {
+    color: #49672d !important;
+    transform: translateY(-1px);
+}
+
+.navbar-custom .navbar-nav {
+    gap: 0.3rem;
+}
+
+.navbar-custom .btn-registro {
+    background-color: #5d7a2b;
+    color: #fff;
+    border-radius: 999px;
+    padding: 0.65rem 1.5rem;
+    border: 1px solid transparent;
+    box-shadow: 0 12px 28px rgba(93, 122, 43, 0.18);
+    transition: transform 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.navbar-custom .btn-registro:hover,
+.navbar-custom .btn-registro:focus {
+    background-color: #4f6c25;
+    transform: translateY(-1px);
+    box-shadow: 0 16px 30px rgba(93, 122, 43, 0.25);
+}
+
+.navbar-custom .btn-login {
+    color: #2f3d26;
+    font-weight: 600;
+}
+
+/* Logo */
+
+.navbar-custom .navbar-brand {
+    font-size: 1.3rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    color: var(--nav-text) !important;
+}
+
+/* Links */
+
+.navbar-custom .nav-link {
+    color: var(--nav-text) !important;
+    font-weight: 500;
+    position: relative;
+    transition: all 0.3s ease;
+}
+
+.navbar-custom .nav-link:hover {
+    color: var(--olive) !important;
+    transform: translateY(-1px);
+}
+
+/* Login */
+
+.navbar-custom .btn-login {
+    color: var(--nav-text);
+    font-weight: 600;
+    transition: color 0.3s ease;
+}
+
+.navbar-custom .btn-login:hover {
+    color: var(--olive);
+}
+
+/* Registro */
+
+.navbar-custom .btn-registro {
+    background-color: var(--olive);
+    color: white;
+
+    border-radius: 999px;
+
+    padding: 0.7rem 1.6rem;
+
+    border: none;
+
+    font-weight: 600;
+
+    box-shadow: 0 12px 28px rgba(93, 122, 43, 0.18);
+
+    transition: all 0.3s ease;
+}
+
+.navbar-custom .btn-registro:hover {
+    background-color: var(--olive-dark);
+
+    transform: translateY(-2px);
+
+    box-shadow: 0 16px 32px rgba(93, 122, 43, 0.25);
+}
+
+/* Collapse */
+
+.navbar-collapse {
+    justify-content: space-between;
+}
+
+/* Items navbar */
+
+.navbar-custom .nav-item {
+    text-align: center;
+}
+
+/* Boton hamburguesa */
+
+.navbar-toggler {
+    border: none;
+    box-shadow: none !important;
+}
+
+.navbar-toggler:focus {
+    box-shadow: none;
+}
+
+.navbar-custom .navbar-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0;
+}
+
+.navbar-brand-logo {
+    width: auto;
+    max-width: 100%;
+    height: auto;
+    max-height: 3rem;
+    display: block;
+    object-fit: contain;
+    image-rendering: -webkit-optimize-contrast;
+    transition: transform 0.25s ease, height 0.25s ease, max-width 0.25s ease;
+}
+
+.navbar-brand:hover .navbar-brand-logo {
+    transform: scale(1.04);
+}
+
+/* Responsive logo sizing - keep proportions and avoid container clipping */
+@media (max-width: 1200px) {
+    .navbar-brand-logo {
+        max-width: 160px;
+        height: 2.8rem;
+    }
+}
+
+@media (max-width: 992px) {
+    .navbar-brand-logo {
+        max-width: 140px;
+        height: 2.4rem;
+    }
+}
+
+@media (max-width: 576px) {
+    .navbar-custom {
+        padding: 0.6rem 0 0.6rem;
+    }
+    
+    .navbar-brand-logo {
+        max-width: 100px;
+        height: 1.6rem;
+    }
+    .navbar-custom .container-fluid { padding-left: 1rem; padding-right: 1rem; }
+}
+
+.navbar-toggler-icon {
+    filter: brightness(0.3);
+}
+
+/* Responsive navbar */
+
+@media (max-width: 991px) {
+
+    /* Fondo navbar movil */
+
+    .navbar-custom {
+        background-color: rgba(247, 242, 230, 0.96);
+
+        backdrop-filter: blur(10px);
+    }
+
+    /* Espaciado lateral */
+
+    .navbar-custom .container-fluid {
+        padding-left: 1.2rem;
+        padding-right: 1.2rem;
+    }
+
+    /* Caja menu desplegable */
+
+    .navbar-collapse {
+
+        margin-top: 1rem;
+
+        background: white;
+
+        padding: 2rem 1.5rem;
+
+        border-radius: 24px;
+
+        box-shadow: 0 20px 45px rgba(0,0,0,0.08);
+
+        text-align: center;
+
+        animation: fadeMenu 0.3s ease;
+
+        overflow: visible;
+    }
+
+    /* Lista vertical */
+
+    .navbar-custom .navbar-nav {
+
+        flex-direction: column;
+
+        align-items: center;
+
+        width: 100%;
+
+        gap: 0.8rem;
+
+        margin-top: 0.5rem;
+    }
+
+    /* Items */
+
+    .navbar-custom .navbar-nav .nav-item {
+
+        width: 100%;
+
+        text-align: center;
+    }
+
+    /* Links */
+
+    .navbar-custom .navbar-nav .nav-link {
+
+        display: block;
+
+        padding: 0.5rem 0;
+
+        font-size: 1rem;
+    }
+
+    /* Botones login y registro */
+
+    .navbar-custom .d-flex {
+
+        flex-direction: column;
+
+        justify-content: center;
+
+        align-items: center;
+
+        gap: 0.8rem !important;
+
+        margin-top: 1.5rem;
+
+        width: 100%;
+    }
+
+    /* Login */
+
+    .navbar-custom .btn-login {
+
+        width: auto;
+
+        padding: 0.4rem 1rem;
+
+        font-size: 0.95rem;
+    }
+
+    /* Registro */
+
+    .navbar-custom .btn-registro {
+
+        width: auto;
+
+        min-width: 140px;
+
+        text-align: center;
+
+        padding: 0.7rem 1.5rem;
+
+        font-size: 0.95rem;
+    }
+}
+
+/* Animacion menu */
+
+@keyframes fadeMenu {
+
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Global responsive fixes */
+
+img,
+video,
+iframe {
+    max-width: 100%;
+    height: auto;
+}
+
+.container,
+.container-fluid {
+    overflow-x: hidden;
+}
+
+body {
+    overflow-x: hidden;
+}
+
+.navbar-custom {
+    width: 100%;
+}
+
+.navbar-custom .navbar-brand {
+    min-width: 0;
+}
+
+.navbar-brand-logo {
+    flex-shrink: 0;
+}
+
+.navbar-custom .nav-link {
+    word-break: break-word;
+}
+
+@media (max-width: 991px) {
+
+    .navbar-collapse {
+        max-height: 85vh;
+        overflow-y: auto;
+    }
+
+    .navbar-custom .btn-registro,
+    .navbar-custom .btn-login {
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+@media (max-width: 576px) {
+
+    .navbar-custom {
+        padding-top: 0.8rem;
+        padding-bottom: 0.8rem;
+    }
+
+    .navbar-brand-logo {
+        max-width: 110px;
+    }
+
+    .navbar-collapse {
+        padding: 1.5rem 1rem;
+        border-radius: 20px;
+    }
+}

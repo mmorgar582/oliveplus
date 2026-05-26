@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OlivePlus - Inicio</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" crossorigin="anonymous">
+    <link rel="stylesheet" href="../assets/css/global.css">
+    <link rel="stylesheet" href="../assets/css/index.css">
+<link 
+    rel="stylesheet" 
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+/>
+</head>
+
+<body>
+   <nav class="navbar navbar-expand-lg navbar-custom">
+    <div class="container-fluid px-4 px-lg-5">
+
+        <!-- LOGO -->
+        <a class="navbar-brand d-flex align-items-center gap-2" href="index.html">
+            <img src="../src/logo/logoOlivePlus.png" alt="Olive Plus Logo" class="navbar-brand-logo">
+
+        </a>
+
+        <!-- BOTON MOVIL -->
+        <button class="navbar-toggler" type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#navbarNav">
+
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <!-- MENU -->
+        <div class="collapse navbar-collapse" id="navbarNav">
+
+            <!-- LINKS CENTRO -->
+            <ul class="navbar-nav mx-auto">
+
+                <li class="nav-item">
+                    <a class="nav-link active" href="index.html">Inicio</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="sobreNosotros.html">Sobre Nosotros</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="servicios.html">Servicios</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="noticias.html">Noticias</a>
+                </li>
+
+                <!-- enlace Contacto eliminado: no existe la pagina de contacto -->
+
+            </ul>
+
+            <!-- BOTONES DERECHA -->
+            <div class="d-flex align-items-center gap-3">
+
+                <a class="btn-login" href="login.html">
+                    Iniciar sesión
+                </a>
+
+                <a class="btn-registro" href="registro.html">
+                    Registro
+                </a>
+
+            </div>
+
+        </div>
+    </div>
+</nav>
+
+    <!-- Seccion principal de bienvenida -->
+    <main class="hero-carousel">
+        <div id="heroCarousel" class="carousel slide carousel-fade" data-bs-ride="carousel" data-bs-interval="5000">
+            <!-- Indicadores -->
+            <div class="carousel-indicators">
+                <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+                <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="1" aria-label="Slide 2"></button>
+                <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="2" aria-label="Slide 3"></button>
+            </div>
+
+            <!-- Slides -->
+            <div class="carousel-inner">
+                <!-- Slide 1 -->
+                <div class="carousel-item active">
+                    <img src="../src/slide/slide1.jfif" class="d-block w-100" alt="Optimiza tu cultivo">
+                    <div class="carousel-overlay"></div>
+                    <div class="carousel-caption d-flex flex-column justify-content-center h-100">
+                        <div class="container text-center">
+                            <h1 class="carousel-title">Optimiza tu cultivo con Olive Plus</h1>
+                            <p class="carousel-subtitle">Analiza tu suelo y mejora tu producción de manera inteligente</p>
+                            <div class="carousel-buttons">
+                                <a href="#" class="btn btn-primary-carousel btn-open-subscription">Suscribirse</a>
+                                <a href="sobreNosotros.html" class="btn btn-secondary-carousel">Conócenos</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Slide 2 -->
+                <div class="carousel-item">
+                    <img src="../src/slide/slide2.jpg" class="d-block w-100" alt="Asesoramiento agrícola">
+                    <div class="carousel-overlay"></div>
+                    <div class="carousel-caption d-flex flex-column justify-content-center h-100">
+                        <div class="container text-center">
+                            <h1 class="carousel-title">Asesoramiento agrícola profesional</h1>
+                            <p class="carousel-subtitle">Consulta expertos y descubre cooperativas cercanas</p>
+                            <div class="carousel-buttons">
+                                <a href="servicios.html#consultar-experto" class="btn btn-primary-carousel">Consultas</a>
+                                <a href="servicios.html#analisis-suelo" class="btn btn-secondary-carousel">Análisis de suelo</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Slide 3 -->
+                <div class="carousel-item">
+                    <img src="../src/slide/slide3.jpg" class="d-block w-100" alt="Mantente informado">
+                    <div class="carousel-overlay"></div>
+                    <div class="carousel-caption d-flex flex-column justify-content-center h-100">
+                        <div class="container text-center">
+                            <h1 class="carousel-title">Mantente informado y mejora tu terreno</h1>
+                            <p class="carousel-subtitle">Noticias agrícolas y recomendaciones para tus cultivos</p>
+                            <div class="carousel-buttons">
+                                <a href="servicios.html#productos-recomendados" class="btn btn-primary-carousel">Productos recomendados</a>
+                                <a href="noticias.html" class="btn btn-secondary-carousel">Noticias agrícolas</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Controles -->
+            <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Previous</span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
+                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Next</span>
+            </button>
+        </div>
+    </main>
+
+    <!-- Seccion Que es Olive Plus? -->
+    <section class="about-section py-5">
+        <div class="container-fluid px-4 px-lg-5">
+            <div class="row align-items-center g-4 g-lg-5">
+                <div class="col-lg-6">
+                    <div class="about-image-container">
+                        <img src="../src/logo/logoOlivePlus.png" alt="Olive Plus Logo" class="about-image">
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="about-content">
+                        <span class="section-eyebrow">¿Qué es Olive Plus?</span>
+                        <h2 class="section-title">Plataforma integral para agricultores del olivo</h2>
+                        <p class="section-description">Convierte datos agrícolas en decisiones inteligentes. Analiza tu suelo, optimiza la producción y conecta con asesoramiento profesional especializado.</p>
+                        <div class="features-grid">
+                            <div class="feature-item">
+                                <div class="feature-icon">
+                                    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z" stroke="#5d7a2b" stroke-width="1.5" fill="rgba(93,122,43,0.12)"/>
+                                    </svg>
+                                </div>
+                                <div class="feature-text">
+                                    <h4>Análisis de suelo</h4>
+                                    <p>Diagnósticos precisos para cada parcela</p>
+                                </div>
+                            </div>
+                            <div class="feature-item">
+                                <div class="feature-icon">
+                                    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M4 19H20" stroke="#5d7a2b" stroke-width="1.5" stroke-linecap="round"/>
+                                        <path d="M7 15L12 10L17 15" stroke="#5d7a2b" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                        <path d="M12 10V4" stroke="#5d7a2b" stroke-width="1.5" stroke-linecap="round"/>
+                                    </svg>
+                                </div>
+                                <div class="feature-text">
+                                    <h4>Mejora de producción</h4>
+                                    <p>Recomendaciones directas para optimizar cultivos</p>
+                                </div>
+                            </div>
+                            <div class="feature-item">
+                                <div class="feature-icon">
+                                    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <circle cx="12" cy="12" r="3" stroke="#5d7a2b" stroke-width="1.5"/>
+                                        <path d="M12 1v6m0 6v6m11-7h-6m-6 0H1" stroke="#5d7a2b" stroke-width="1.5"/>
+                                    </svg>
+                                </div>
+                                <div class="feature-text">
+                                    <h4>Asesoramiento experto</h4>
+                                    <p>Consulta profesionales especializados</p>
+                                </div>
+                            </div>
+                            <div class="feature-item">
+                                <div class="feature-icon">
+                                    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <rect x="2" y="3" width="20" height="14" rx="2" ry="2" stroke="#5d7a2b" stroke-width="1.5"/>
+                                        <line x1="8" y1="21" x2="16" y2="21" stroke="#5d7a2b" stroke-width="1.5"/>
+                                        <line x1="12" y1="17" x2="12" y2="21" stroke="#5d7a2b" stroke-width="1.5"/>
+                                    </svg>
+                                </div>
+                                <div class="feature-text">
+                                    <h4>Tecnología agrícola</h4>
+                                    <p>Herramientas avanzadas para agricultura moderna</p>
+                                </div>
+                            </div>
+                            <div class="feature-item">
+                                <div class="feature-icon">
+                                    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" stroke="#5d7a2b" stroke-width="1.5"/>
+                                    </svg>
+                                </div>
+                                <div class="feature-text">
+                                    <h4>Gestión inteligente</h4>
+                                    <p>Control completo de tus operaciones agrícolas</p>
+                                </div>
+                            </div>
+                        </div>
+                       
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seccion Analisis de suelo y expertos -->
+    <section class="service-section">
+        <div class="container-fluid px-4 px-lg-5">
+            <div class="row align-items-center g-4 g-lg-5">
+                <div class="col-lg-6">
+                    <div class="service-image-container">
+                        <img src="../src/secciones/kitOlivePlus.png" alt="Análisis de suelo y asesoramiento" class="service-image">
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="service-content">
+                        <span class="section-eyebrow">Análisis y asesoramiento</span>
+                        <h2 class="section-title">Analiza tu suelo y consulta con expertos agrícolas</h2>
+                        <p class="section-description">Accede a herramientas avanzadas para estudiar la composición de tu suelo, identificar deficiencias nutricionales y recibir recomendaciones personalizadas de profesionales especializados en olivicultura.</p>
+                        <div class="service-actions">
+                            <a href="servicios.html#analisis-suelo" class="btn btn-primary-carousel">Análisis de suelo</a>
+                            <a href="servicios.html#consultar-experto" class="btn btn-secondary-carousel">Consultas a expertos</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seccion Noticias y productos -->
+    <section class="service-section service-section-alt">
+        <div class="container-fluid px-4 px-lg-5">
+            <div class="row align-items-center g-4 g-lg-5">
+                <div class="col-lg-6 order-lg-2">
+                    <div class="service-image-container">
+                        <img src="../src/slide/slide3.jpg" alt="Noticias agrícolas y productos" class="service-image">
+                    </div>
+                </div>
+                <div class="col-lg-6 order-lg-1">
+                    <div class="service-content-2">
+                        <span class="section-eyebrow">Información actualizada</span>
+                        <h2 class="section-title">Mantente informado con noticias agrícolas y productos recomendados</h2>
+                        <p class="section-description">Descubre las últimas tendencias del sector olivarero, mantente al día con noticias relevantes y encuentra productos especializados que pueden mejorar la productividad de tus cultivos.</p>
+                        <div class="service-actions">
+                            <a href="noticias.html" class="btn btn-primary-carousel">Noticias agrícolas</a>
+                            <a href="servicios.html#productos-recomendados" class="btn btn-secondary-carousel">Productos recomendados</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seccion Por que Olive Plus? -->
+    <section class="why-section">
+        <div class="container-fluid px-4 px-lg-5">
+            <div class="pricing-header text-center mx-auto">
+                <h2 class="section-title">¿Por qué Olive Plus?</h2>
+                <p class="section-description">Descubre los beneficios clave que hacen de Olive Plus la plataforma preferida por agricultores modernos.</p>
+            </div>
+
+            <div class="row align-items-center g-4">
+                <div class="col-lg-6">
+                    <div class="features-grid">
+                        <div class="feature-item">
+                            <div class="feature-icon">
+                                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M4 16L10 10L14 14L20 8" stroke="#5d7a2b" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M20 18V20H4V18C4 16.8954 4.89543 16 6 16H18C19.1046 16 20 16.8954 20 18Z" stroke="#5d7a2b" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </div>
+                            <div class="feature-text">
+                                <h4>Análisis inteligentes</h4>
+                                <p>Información clara para tomar decisiones de cultivo.</p>
+                            </div>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon">
+                                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M12 3C8.134 3 5 6.134 5 10C5 14.25 7.49 16.64 11.04 20.09L12 21L12.96 20.09C16.51 16.64 19 14.25 19 10C19 6.134 15.866 3 12 3Z" stroke="#5d7a2b" stroke-width="1.5"/>
+                                    <path d="M12 7V11" stroke="#5d7a2b" stroke-width="1.5" stroke-linecap="round"/>
+                                    <circle cx="12" cy="15" r="1" fill="#5d7a2b"/>
+                                </svg>
+                            </div>
+                            <div class="feature-text">
+                                <h4>Expertos agrícolas</h4>
+                                <p>Respaldo profesional para cada decisión en tu olivar.</p>
+                            </div>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon">
+                                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M4 12H20" stroke="#5d7a2b" stroke-width="1.5" stroke-linecap="round"/>
+                                    <path d="M8 8L12 12L16 8" stroke="#5d7a2b" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M8 16L12 12L16 16" stroke="#5d7a2b" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </div>
+                            <div class="feature-text">
+                                <h4>Optimización del olivar</h4>
+                                <p>Mejora la salud y productividad de cada parcela.</p>
+                            </div>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon">
+                                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M6 3H18C19.1046 3 20 3.89543 20 5V19C20 20.1046 19.1046 21 18 21H6C4.89543 21 4 20.1046 4 19V5C4 3.89543 4.89543 3 6 3Z" stroke="#5d7a2b" stroke-width="1.5"/>
+                                    <path d="M8 7H16" stroke="#5d7a2b" stroke-width="1.5" stroke-linecap="round"/>
+                                    <path d="M8 11H16" stroke="#5d7a2b" stroke-width="1.5" stroke-linecap="round"/>
+                                    <path d="M8 15H12" stroke="#5d7a2b" stroke-width="1.5" stroke-linecap="round"/>
+                                </svg>
+                            </div>
+                            <div class="feature-text">
+                                <h4>Noticias actualizadas</h4>
+                                <p>Información relevante para anticiparte a cambios del mercado.</p>
+                            </div>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon">
+                                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M8 13L10.5 15.5L16 10" stroke="#5d7a2b" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M12 2C16.4183 2 20 5.58172 20 10C20 14.4183 16.4183 18 12 18C7.58172 18 4 14.4183 4 10C4 5.58172 7.58172 2 12 2Z" stroke="#5d7a2b" stroke-width="1.5"/>
+                                </svg>
+                            </div>
+                            <div class="feature-text">
+                                <h4>Recomendaciones personalizadas</h4>
+                                <p>Acciones hechas a medida para cada etapa del cultivo.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-6">
+                    <div class="about-chart-block">
+                        <div class="about-chart-header">
+                            <h3 class="about-chart-title">Más de 40.000 agricultores ya usan Olive Plus</h3>
+                            <p class="about-chart-subtitle">25.000 usuarios suscritos y 15.000 registrados gratuitos</p>
+                        </div>
+                        <div class="about-chart-body">
+                            <div class="about-chart-graphic">
+                                <div class="about-chart-graphic-shell">
+                                    <canvas id="olivePlusRadialChart" aria-label="Gráfico de usuarios Olive Plus" role="img"></canvas>
+                                </div>
+                            </div>
+                            <div class="about-chart-details">
+                                <div class="chart-stat-item">
+                                    <span class="chart-stat-value">25.000</span>
+                                    <span class="chart-stat-label">Usuarios suscritos</span>
+                                </div>
+                                <div class="chart-stat-item">
+                                    <span class="chart-stat-value">15.000</span>
+                                    <span class="chart-stat-label">Registrados gratuitos</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="pricing-section">
+        <div class="container-fluid px-4 px-lg-5">
+            <div class="pricing-header text-center mx-auto">
+                <h2 class="section-title">Planes de suscripción</h2>
+                <p class="section-description">Elige el plan que mejor se adapta a tu cultivo sin perder flexibilidad.</p>
+            </div>
+
+            <div class="row g-4 justify-content-center align-items-stretch">
+                <div class="col-lg-6">
+                    
+                    <article class="pricing-card animate-up delay-1">
+                        <div class="pricing-card-top">
+                            <span class="pricing-badge pricing-badge-free">Gratis</span>
+                            <div class="pricing-icon">
+                                <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M16 4C10.477 4 6 8.477 6 14C6 20 16 28 16 28C16 28 26 20 26 14C26 8.477 21.523 4 16 4Z" stroke="#5d7a2b" stroke-width="2" fill="rgba(93,122,43,0.08)"/>
+                                    <path d="M16 10V18" stroke="#5d7a2b" stroke-width="2" stroke-linecap="round"/>
+                                    <path d="M12 14H20" stroke="#5d7a2b" stroke-width="2" stroke-linecap="round"/>
+                                </svg>
+                            </div>
+                        </div>
+                        <h3>Registro Gratuito</h3>
+                        <p class="pricing-copy">Comienza sin compromiso y empieza a gestionar tu información agrícola desde el primer día.</p>
+                        <div class="pricing-price">0€/mes</div>
+                        <ul class="pricing-list">
+                            <li>Puedes subir tus propios análisis manualmente</li>
+                            <li>Acceso básico a la plataforma</li>
+                            <li>Respuestas de expertos los viernes</li>
+                            <li>Acceso limitado a funcionalidades</li>
+                        </ul>
+                        <a href="registro.html" class="btn btn-secondary-carousel-2 btn-pricing">Registrarse gratis</a>
+                    </article>
+                </div>
+                <div class="col-lg-6">
+                    <article class="pricing-card pricing-card-recommended animate-up delay-2">
+                        <div class="pricing-card-top">
+                            <span class="pricing-badge pricing-badge-popular">Más popular</span>
+                            <div class="pricing-icon">
+                                <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M16 3L21.09 11.26L30 12.27L23 18.14L24.18 27.02L16 23.77L7.82 27.02L9 18.14L2 12.27L10.91 11.26L16 3Z" stroke="#5d7a2b" stroke-width="2" fill="rgba(93,122,43,0.12)"/>
+                                </svg>
+                            </div>
+                        </div>
+                        <h3>Suscripción Olive Plus</h3>
+                        <p class="pricing-copy">La mejor opción para agricultores que buscan resultados rápidos con soporte premium y herramientas avanzadas.</p>
+                        <div class="pricing-price">15€/mes</div>
+                        <ul class="pricing-list">
+                            <li>Kit de análisis incluido cada 3 meses</li>
+                            <li>Respuesta de expertos en menos de 24h</li>
+                            <li>Acceso prioritario</li>
+                            <li>Recomendaciones más avanzadas</li>
+                            <li>Herramientas premium</li>
+                            <li>El usuario introduce los datos obtenidos por el kit</li>
+                        </ul>
+                        <a href="#" class="btn btn-primary-carousel btn-pricing btn-open-subscription">Suscribirme</a>
+                    </article>
+                    
+                </div>
+            </div>
+
+            <p class="pricing-note animate-up delay-3">Empieza gratis y mejora tu producción cuando quieras.</p>
+        </div>
+    </section>
+
+    <div class="modal fade" id="subscriptionModal" tabindex="-1" aria-labelledby="subscriptionModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content modal-oliveplus">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="subscriptionModalLabel">Suscripción Premium Olive Plus</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                </div>
+                <div class="modal-body" id="subscriptionModalBody">
+                    <div id="subscriptionAlert" class="alert d-none" role="alert"></div>
+                    <p class="small text-muted">Entorno de demostración académica. No se realizan cobros reales.</p>
+                    <form id="subscriptionForm" class="row g-3">
+                        <div class="col-md-6">
+                            <label for="subscriptionName" class="form-label">Nombre completo</label>
+                            <input type="text" class="form-control" id="subscriptionName" name="nombre_completo" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="subscriptionDireccion" class="form-label">Dirección de envío</label>
+                            <input type="text" class="form-control" id="subscriptionDireccion" name="direccion" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="subscriptionProvincia" class="form-label">Provincia</label>
+                            <input type="text" class="form-control" id="subscriptionProvincia" name="provincia" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="subscriptionCP" class="form-label">Código postal</label>
+                            <input type="text" class="form-control" id="subscriptionCP" name="codigo_postal" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="subscriptionTelefono" class="form-label">Teléfono</label>
+                            <input type="tel" class="form-control" id="subscriptionTelefono" name="telefono" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="subscriptionTarjeta" class="form-label">Número de tarjeta</label>
+                            <input type="text" class="form-control" id="subscriptionTarjeta" name="tarjeta" inputmode="numeric" maxlength="19" placeholder="0000 0000 0000 0000" required>
+                        </div>
+                        <div class="col-md-4">
+                            <label for="subscriptionExpiracion" class="form-label">Fecha expiración</label>
+                            <input type="text" class="form-control" id="subscriptionExpiracion" name="expiracion" placeholder="MM/AA" maxlength="5" required>
+                        </div>
+                        <div class="col-md-4">
+                            <label for="subscriptionCvv" class="form-label">CVV</label>
+                            <input type="password" class="form-control" id="subscriptionCvv" name="cvv" maxlength="4" required>
+                        </div>
+                        <div class="col-md-4 d-flex align-items-end">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="subscriptionAccept" name="subscriptionAccept" required>
+                                <label class="form-check-label" for="subscriptionAccept">Acepto la simulación académica.</label>
+                            </div>
+                        </div>
+                        <div class="col-12">
+                            <div class="card bg-light p-3">
+                                <h6 class="mb-2">Resumen</h6>
+                                <p class="mb-1">Olive Plus Premium</p>
+                                <p class="mb-1">15€/mes</p>
+                                <p class="mb-0">Duración: 3 meses</p>
+                            </div>
+                        </div>
+                        <div class="col-12 text-end">
+                            <button type="button" class="btn btn-secondary me-2" data-bs-dismiss="modal">Cancelar</button>
+                            <button type="submit" class="btn btn-primary" id="subscriptionSubmit">Confirmar suscripción</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+          
+          <!-- Seccion Mapa - Estamos en Jaen -->
+          <!-- SECCION MAPA -->
+          <!-- PEGAR ANTES DEL FOOTER -->
+
+<section class="map-section py-5">
+    <div class="container-fluid px-4 px-lg-5">
+
+        <div class="map-block">
+
+            <div class="row align-items-center g-4">
+
+                <div class="col-lg-5">
+
+                    <h3 class="section-title">
+                        Estamos en Jaén
+                    </h3>
+
+                    <p class="section-description">
+                        Jaén, corazón del olivar en España.
+                        Desde aquí ayudamos a agricultores
+                        con tecnología agrícola, análisis de suelo
+                        y asesoramiento especializado.
+                    </p>
+
+                </div>
+
+                <div class="col-lg-7">
+
+                    <div id="jaenMap"></div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+    <!-- Footer placeholder (loaded from paginas/footer.html) -->
+    <div id="site-footer"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../assets/js/navbar.js"></script>
+    <script src="../assets/js/suscripcion.js"></script>
+    <script src="../assets/js/main.js"></script>
+    <!-- Leaflet map for Jaen -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+   
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+
+    const mapElement = document.getElementById('jaenMap');
+
+    if (!mapElement) return;
+
+    const map = L.map('jaenMap', {
+        zoomControl: true,
+        attributionControl: false
+    }).setView([37.779, -3.784], 11);
+
+    L.tileLayer(
+        'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
+        {
+            maxZoom: 19
+        }
+    ).addTo(map);
+
+    const marker = L.circleMarker(
+        [37.779, -3.784],
+        {
+            radius: 8,
+            color: '#5d7a2b',
+            fillColor: '#bba672',
+            fillOpacity: 0.9
+        }
+    ).addTo(map);
+
+    marker.bindPopup(
+        '<strong>Olive Plus</strong><br>Jaén, España'
+    );
+
+    map.scrollWheelZoom.disable();
+
+    setTimeout(() => {
+        map.invalidateSize();
+    }, 200);
+
+});
+</script>
+    <script src="../assets/js/footer-loader.js"></script>
+</body>
+</html>

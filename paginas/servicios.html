@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Servicios - Olive Plus</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" crossorigin="anonymous">
+    <link rel="stylesheet" href="../assets/css/global.css">
+    <link rel="stylesheet" href="../assets/css/index.css">
+    <style>
+        .page-hero {
+            min-height: 56vh;
+            background-image: url('../src/slide/slide1.jfif');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: #fff;
+            margin-top: 6rem;
+            position: relative;
+            overflow: hidden;
+        }
+        .page-hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(93, 122, 43, 0.75), rgba(47, 61, 38, 0.75));
+        }
+        .page-hero .container {
+            position: relative;
+            z-index: 2;
+        }
+        .page-hero h1 { font-size:clamp(1.8rem,4vw,2.8rem); font-weight:700; }
+        .page-hero p { color: rgba(255, 255, 255, 0.95); }
+        .service-cards { padding:4rem 0; }
+        .service-card { background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(93,122,43,0.03)); border-radius:16px; padding:1.25rem; border:1px solid rgba(93,122,43,0.08); }
+        .service-card:hover { transform: translateY(-6px); box-shadow:0 20px 40px rgba(47,61,38,0.06); }
+        .service-icon { width:56px; height:56px; display:grid; place-items:center; background:rgba(93,122,43,0.08); border-radius:12px; }
+        .service-accordion .accordion-button { background:transparent; }
+        .plans-integrate { padding:3rem 0 5rem; }
+        .recommendations-section .recommendation-category {
+            margin-bottom: 1.75rem;
+        }
+        .recommendation-category h5 {
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--olive);
+        }
+        .recommendation-list {
+            display: grid;
+            gap: 1rem;
+        }
+        .recommendation-card {
+            background: #ffffff;
+            border: 1px solid rgba(93, 122, 43, 0.1);
+            border-radius: 16px;
+            box-shadow: 0 8px 24px rgba(47, 61, 38, 0.06);
+            overflow: hidden;
+            display: grid;
+            grid-template-columns: 120px 1fr;
+            gap: 1rem;
+        }
+        .recommendation-card-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            min-height: 140px;
+            background: var(--olive-soft);
+        }
+        .recommendation-card-body {
+            padding: 1.25rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .recommendation-card-title {
+            font-size: 1.05rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+        .recommendation-card-meta {
+            font-size: 0.9rem;
+            color: #5a5a5a;
+            margin-bottom: 0.8rem;
+        }
+        .recommendation-card-description {
+            flex-grow: 1;
+            font-size: 0.95rem;
+            color: #4f4f4f;
+            margin-bottom: 1rem;
+            line-height: 1.5;
+        }
+        .recommendation-card-actions {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+        }
+        .recommendation-modal-body {
+            max-height: 70vh;
+            overflow-y: auto;
+            padding-right: 0.25rem;
+        }
+        @media (max-width: 767px) {
+            .recommendation-card {
+                grid-template-columns: 1fr;
+            }
+            .recommendation-card-image {
+                min-height: 180px;
+            }
+        }
+        /* Responsive adjustments */
+        @media(max-width:768px){ .services-hero{height:40vh;margin-top:5.5rem;} }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-custom">
+        <div class="container-fluid px-4 px-lg-5">
+            <a class="navbar-brand d-flex align-items-center gap-2" href="index.html">
+                <img src="../src/logo/logoOlivePlus.png" alt="Olive Plus Logo" class="navbar-brand-logo">
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Inicio</a></li>
+                    <li class="nav-item"><a class="nav-link" href="sobreNosotros.html">Sobre Nosotros</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="servicios.html">Servicios</a></li>
+                    <li class="nav-item"><a class="nav-link" href="noticias.html">Noticias</a></li>
+                    <!-- enlace Contacto eliminado: no existe la pagina de contacto -->
+                </ul>
+                <div class="d-flex align-items-center gap-3">
+                    <a class="btn-login" href="login.html">Iniciar sesión</a>
+                    <a class="btn-registro" href="registro.html">Registro</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="page-hero" style="background-image: url('../src/slide/slide1.jfif');">
+        <div class="page-hero-content">
+            <h1 class="page-hero-title">Servicios diseñados para el agricultor moderno</h1>
+            <p class="page-hero-description">Olive Plus conecta tecnología, expertos y herramientas agrícolas inteligentes para optimizar tu cultivo.</p>
+            <div class="mt-4 d-flex gap-3 justify-content-center flex-wrap">
+                <a href="#services" class="btn btn-primary-carousel">Ver servicios</a>
+                <a href="#plans" class="btn btn-secondary-carousel">Ver planes</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services list -->
+    <section id="services" class="service-cards">
+        <div class="container px-4 px-lg-5">
+            <div class="row g-4 align-items-start">
+                <div class="col-lg-6">
+                    <div id="consultar-experto" class="service-card">
+                        <div class="d-flex gap-3">
+                            <div class="service-icon">
+                                <!-- Icon -->
+                                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 2L15 8l6 .9-4.5 4 1 6L12 17l-5.5 2.9 1-6L3 8.9 9 8l3-6z" stroke="#5d7a2b" stroke-width="1.4"/></svg>
+                            </div>
+                            <div>
+                                <h4>Preguntas a expertos</h4>
+                                <p class="mb-2">Consulta a nuestro panel de expertos y recibe respuestas prácticas y aplicables.</p>
+                                <div class="accordion service-accordion" id="accordionExperts">
+                                  <div class="accordion-item">
+                                    <h2 class="accordion-header" id="headingOne">
+                                      <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="false" aria-controls="collapseOne">
+                                        Más información
+                                      </button>
+                                    </h2>
+                                                                        <div id="collapseOne" class="accordion-collapse collapse" aria-labelledby="headingOne" data-bs-parent="#accordionExperts">
+                                                                            <div class="accordion-body">
+                                                                                <p>Accede a respuestas de profesionales en menos de 48 horas. Ideal para dudas puntuales sobre riego, abonado o plagas.</p>
+                                                                                <div class="d-flex gap-2">
+                                                                                        <button type="button" id="openConsultationModal" class="btn btn-primary-carousel">Consultar experto</button>
+                                                                                        <button type="button" id="openResponsesBtn" class="btn btn-secondary-carousel-2">Ver respuestas</button>
+                                                                                </div>
+                                                                            </div>
+                                                                        </div>
+                                  </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="analisis-suelo" class="service-card mt-4">
+                        <div class="d-flex gap-3">
+                            <div class="service-icon">
+                                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M3 12h18M12 3v18" stroke="#5d7a2b" stroke-width="1.4"/></svg>
+                            </div>
+                            <div>
+                                <h4>Análisis de suelo</h4>
+                                <p class="mb-2">Recibe diagnósticos claros y recomendaciones de actuación para tus parcelas.</p>
+                                <div class="accordion service-accordion" id="accordionSoil">
+                                  <div class="accordion-item">
+                                    <h2 class="accordion-header" id="headingTwo">
+                                      <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
+                                        Más información
+                                      </button>
+                                    </h2>
+                                    <div id="collapseTwo" class="accordion-collapse collapse" aria-labelledby="headingTwo" data-bs-parent="#accordionSoil">
+                                      <div class="accordion-body">
+                                        <p>Interpretación de valores de PH, nutrientes y textura para optimizar la fertilización.</p>
+                                        <button type="button" class="btn btn-primary-carousel" data-bs-toggle="modal" data-bs-target="#soilAnalysisModal">Solicitar análisis</button>
+                                      </div>
+                                    </div>
+                                  </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-6">
+                    <div id="productos-recomendados" class="service-card">
+                        <div class="d-flex gap-3">
+                            <div class="service-icon">
+                                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 4h16v12H4zM8 20v-4h8v4" stroke="#5d7a2b" stroke-width="1.4"/></svg>
+                            </div>
+                            <div>
+                                <h4>Productos recomendados</h4>
+                                <p class="mb-2">Selección de productos adaptados a las necesidades de tu cultivo.</p>
+                                <div class="accordion service-accordion" id="accordionProducts">
+                                  <div class="accordion-item">
+                                    <h2 class="accordion-header" id="headingThree">
+                                      <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
+                                        Más información
+                                      </button>
+                                    </h2>
+                                    <div id="collapseThree" class="accordion-collapse collapse" aria-labelledby="headingThree" data-bs-parent="#accordionProducts">
+                                      <div class="accordion-body">
+                                        <p>Recomendaciones basadas en el análisis y las condiciones locales; opciones sostenibles y efectivas.</p>
+                                                                                <button type="button" id="openRecommendationsBtn" class="btn btn-primary-carousel">Ver recomendaciones</button>
+                                      </div>
+                                    </div>
+                                  </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-4">
+                        <!-- Placeholder for visual or gallery -->
+                        <div class="service-card">
+                            <img src="../src/secciones/kitOlivePlus.png" alt="Servicios" style="width:100%; border-radius:12px; object-fit:cover;">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Integrate Plans (reuse existing markup visually) -->
+    
+    <!-- Responses modal will show expert answers when requested -->
+    <div class="modal fade" id="responsesModal" tabindex="-1" aria-labelledby="responsesModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content modal-oliveplus">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="responsesModalLabel">Respuestas de expertos</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                </div>
+                <div class="modal-body">
+                    <div id="responsesAlert" class="alert d-none"></div>
+                    <div id="responsesModalBody">
+                        <!-- Answers will be injected here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="recommendationsModal" tabindex="-1" aria-labelledby="recommendationsModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-xl">
+            <div class="modal-content modal-oliveplus">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="recommendationsModalLabel">Productos recomendados</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                </div>
+                <div class="modal-body recommendation-modal-body">
+                    <div id="recommendationsAlert" class="alert d-none"></div>
+                    <div id="recommendationsContent">
+                        <div class="text-center py-4">Cargando recomendaciones...</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <section id="plans" class="plans-integrate">
+        <div class="container-fluid px-4 px-lg-5">
+            <div class="pricing-header text-center mx-auto">
+                <h2 class="section-title">Planes de suscripción</h2>
+                <p class="section-description">Elige el plan que mejor se adapta a tu cultivo sin perder flexibilidad.</p>
+            </div>
+
+            <div class="row g-4 justify-content-center align-items-stretch">
+                <div class="col-lg-6">
+                    
+                    <article class="pricing-card animate-up delay-1">
+                        <div class="pricing-card-top">
+                            <span class="pricing-badge pricing-badge-free">Gratis</span>
+                            <div class="pricing-icon">
+                                <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M16 4C10.477 4 6 8.477 6 14C6 20 16 28 16 28C16 28 26 20 26 14C26 8.477 21.523 4 16 4Z" stroke="#5d7a2b" stroke-width="2" fill="rgba(93,122,43,0.08)"/>
+                                    <path d="M16 10V18" stroke="#5d7a2b" stroke-width="2" stroke-linecap="round"/>
+                                    <path d="M12 14H20" stroke="#5d7a2b" stroke-width="2" stroke-linecap="round"/>
+                                </svg>
+                            </div>
+                        </div>
+                        <h3>Registro Gratuito</h3>
+                        <p class="pricing-copy">Comienza sin compromiso y empieza a gestionar tu información agrícola desde el primer día.</p>
+                        <div class="pricing-price">0€/mes</div>
+                        <ul class="pricing-list">
+                            <li>Puedes subir tus propios análisis manualmente</li>
+                            <li>Acceso básico a la plataforma</li>
+                            <li>Respuestas de expertos los viernes</li>
+                            <li>Acceso limitado a funcionalidades</li>
+                        </ul>
+                        <a href="registro.html" class="btn btn-secondary-carousel-2 btn-pricing">Registrarse gratis</a>
+                    </article>
+                </div>
+                <div class="col-lg-6">
+                    <article class="pricing-card pricing-card-recommended animate-up delay-2">
+                        <div class="pricing-card-top">
+                            <span class="pricing-badge pricing-badge-popular">Más popular</span>
+                            <div class="pricing-icon">
+                                <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M16 3L21.09 11.26L30 12.27L23 18.14L24.18 27.02L16 23.77L7.82 27.02L9 18.14L2 12.27L10.91 11.26L16 3Z" stroke="#5d7a2b" stroke-width="2" fill="rgba(93,122,43,0.12)"/>
+                                </svg>
+                            </div>
+                        </div>
+                        <h3>Suscripción Olive Plus</h3>
+                        <p class="pricing-copy">La mejor opción para agricultores que buscan resultados rápidos con soporte premium y herramientas avanzadas.</p>
+                        <div class="pricing-price">15€/mes</div>
+                        <ul class="pricing-list">
+                            <li>Kit de análisis incluido cada 3 meses</li>
+                            <li>Respuesta de expertos en menos de 24h</li>
+                            <li>Acceso prioritario</li>
+                            <li>Recomendaciones más avanzadas</li>
+                            <li>Herramientas premium</li>
+                        </ul>
+                        <a href="#" class="btn btn-primary-carousel btn-pricing btn-open-subscription">Suscribirme</a>
+                    </article>
+                </div>
+            </div>
+
+            <p class="pricing-note animate-up delay-3">Empieza gratis y mejora tu producción cuando quieras.</p>
+        </div>
+    </section>
+
+    <div class="modal fade" id="subscriptionModal" tabindex="-1" aria-labelledby="subscriptionModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content modal-oliveplus">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="subscriptionModalLabel">Suscripción Premium Olive Plus</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                </div>
+                <div class="modal-body" id="subscriptionModalBody">
+                    <div id="subscriptionAlert" class="alert d-none" role="alert"></div>
+                    <p class="small text-muted">Entorno de demostración académica. No se realizan cobros reales.</p>
+                    <form id="subscriptionForm" class="row g-3">
+                        <div class="col-md-6">
+                            <label for="subscriptionName" class="form-label">Nombre completo</label>
+                            <input type="text" class="form-control" id="subscriptionName" name="nombre_completo" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="subscriptionDireccion" class="form-label">Dirección de envío</label>
+                            <input type="text" class="form-control" id="subscriptionDireccion" name="direccion" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="subscriptionProvincia" class="form-label">Provincia</label>
+                            <input type="text" class="form-control" id="subscriptionProvincia" name="provincia" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="subscriptionCP" class="form-label">Código postal</label>
+                            <input type="text" class="form-control" id="subscriptionCP" name="codigo_postal" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="subscriptionTelefono" class="form-label">Teléfono</label>
+                            <input type="tel" class="form-control" id="subscriptionTelefono" name="telefono" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="subscriptionTarjeta" class="form-label">Número de tarjeta</label>
+                            <input type="text" class="form-control" id="subscriptionTarjeta" name="tarjeta" inputmode="numeric" maxlength="19" placeholder="0000 0000 0000 0000" required>
+                        </div>
+                        <div class="col-md-4">
+                            <label for="subscriptionExpiracion" class="form-label">Fecha expiración</label>
+                            <input type="text" class="form-control" id="subscriptionExpiracion" name="expiracion" placeholder="MM/AA" maxlength="5" required>
+                        </div>
+                        <div class="col-md-4">
+                            <label for="subscriptionCvv" class="form-label">CVV</label>
+                            <input type="password" class="form-control" id="subscriptionCvv" name="cvv" maxlength="4" required>
+                        </div>
+                        <div class="col-md-4 d-flex align-items-end">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="subscriptionAccept" name="subscriptionAccept" required>
+                                <label class="form-check-label" for="subscriptionAccept">Acepto la simulación académica.</label>
+                            </div>
+                        </div>
+                        <div class="col-12">
+                            <div class="card bg-light p-3">
+                                <h6 class="mb-2">Resumen</h6>
+                                <p class="mb-1">Olive Plus Premium</p>
+                                <p class="mb-1">15€/mes</p>
+                                <p class="mb-0">Duración: 3 meses</p>
+                            </div>
+                        </div>
+                        <div class="col-12 text-end">
+                            <button type="button" class="btn btn-secondary me-2" data-bs-dismiss="modal">Cancelar</button>
+                            <button type="submit" class="btn btn-primary" id="subscriptionSubmit">Confirmar suscripción</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer placeholder (loaded from paginas/footer.html) -->
+    <div id="site-footer"></div>
+
+        <!-- Soil Analysis Modal -->
+        <div class="modal fade" id="soilAnalysisModal" tabindex="-1" aria-labelledby="soilAnalysisLabel" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered modal-lg">
+                <div class="modal-content modal-oliveplus">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="soilAnalysisLabel">Análisis de suelo</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                    </div>
+                    <div class="modal-body">
+                        <form id="soilAnalysisForm" class="row g-3">
+                            <div id="soilAuthMessage" class="alert d-none" role="alert"></div>
+                            <div class="col-md-4">
+                                <label for="ph" class="form-label">pH</label>
+                                <input type="number" step="0.1" min="0" max="14" class="form-control" id="ph" name="ph" required>
+                            </div>
+                            <div class="col-md-4">
+                                <label for="analisisFecha" class="form-label">Fecha del análisis</label>
+                                <input type="date" class="form-control" id="analisisFecha" name="fecha" readonly>
+                                <div class="form-text">El análisis es válido durante 3 meses desde la fecha indicada.</div>
+                            </div>
+                            <div class="col-md-4">
+                                <label for="nitrogeno" class="form-label">Nitrógeno</label>
+                                <select id="nitrogeno" name="nitrogeno" class="form-select" required>
+                                    <option value="">Seleccionar</option>
+                                    <option value="bajo">Bajo</option>
+                                    <option value="medio">Medio</option>
+                                    <option value="alto">Alto</option>
+                                </select>
+                            </div>
+                            <div class="col-md-4">
+                                <label for="fosforo" class="form-label">Fósforo</label>
+                                <select id="fosforo" name="fosforo" class="form-select" required>
+                                    <option value="">Seleccionar</option>
+                                    <option value="bajo">Bajo</option>
+                                    <option value="medio">Medio</option>
+                                    <option value="alto">Alto</option>
+                                </select>
+                            </div>
+
+                            <div class="col-md-4">
+                                <label for="potasio" class="form-label">Potasio</label>
+                                <select id="potasio" name="potasio" class="form-select" required>
+                                    <option value="">Seleccionar</option>
+                                    <option value="bajo">Bajo</option>
+                                    <option value="medio">Medio</option>
+                                    <option value="alto">Alto</option>
+                                </select>
+                            </div>
+
+                            <div class="col-md-4">
+                                <label for="materia_organica" class="form-label">Materia orgánica</label>
+                                <select id="materia_organica" name="materia_organica" class="form-select" required>
+                                    <option value="">Seleccionar</option>
+                                    <option value="baja">Baja</option>
+                                    <option value="media">Media</option>
+                                    <option value="alta">Alta</option>
+                                </select>
+                            </div>
+
+                            <div class="col-md-4">
+                                <label for="humedad" class="form-label">Humedad</label>
+                                <select id="humedad" name="humedad" class="form-select" required>
+                                    <option value="">Seleccionar</option>
+                                    <option value="seca">Seca</option>
+                                    <option value="adecuada">Adecuada</option>
+                                    <option value="humeda">Húmeda</option>
+                                </select>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label for="textura" class="form-label">Textura</label>
+                                <select id="textura" name="textura" class="form-select" required>
+                                    <option value="">Seleccionar</option>
+                                    <option value="arcilloso">Arcilloso</option>
+                                    <option value="arenoso">Arenoso</option>
+                                    <option value="franco">Franco</option>
+                                </select>
+                            </div>
+
+                            <div class="col-12 d-flex gap-2 justify-content-end">
+                                <button type="button" id="calculateSoilBtn" class="btn btn-primary-carousel">Calcular análisis</button>
+                                <button type="button" id="saveSoilBtn" class="btn btn-registro" disabled>Guardar análisis</button>
+                            </div>
+                        </form>
+
+                        <div id="soilResult" class="mt-4" style="display:none;"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="modal fade" id="consultationModal" tabindex="-1" aria-labelledby="consultationModalLabel" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered modal-lg">
+                <div class="modal-content modal-oliveplus">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="consultationModalLabel">Enviar consulta a expertos</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                    </div>
+                    <div class="modal-body">
+                        <div id="consultationAlert" class="alert d-none" role="alert"></div>
+                        <form id="consultationForm">
+                            <div class="mb-3">
+                                <label for="consultationText" class="form-label">Escribe tu consulta</label>
+                                <textarea id="consultationText" class="form-control" rows="5" required></textarea>
+                            </div>
+                            <div class="d-flex justify-content-end gap-2">
+                                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                                <button type="submit" class="btn btn-primary-carousel">Enviar consulta</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../assets/js/footer-loader.js"></script>
+    <script src="../assets/js/navbar.js"></script>
+    <script src="../assets/js/suscripcion.js"></script>
+    <script src="../assets/js/analisis.js"></script>
+    <script src="../assets/js/consultas.js"></script>
+    <script src="../assets/js/respuestas.js"></script>
+    <script src="../assets/js/recomendaciones.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const hash = window.location.hash;
+            if (!hash) return;
+
+            const collapseMap = {
+                '#analisis-suelo': 'collapseTwo',
+                '#productos-recomendados': 'collapseThree'
+            };
+
+            const collapseId = collapseMap[hash];
+            if (!collapseId) return;
+
+            const collapseEl = document.getElementById(collapseId);
+            if (!collapseEl) return;
+
+            const collapseInstance = bootstrap.Collapse.getOrCreateInstance(collapseEl, { toggle: false });
+            collapseInstance.show();
+        });
+    </script>
+    </body>
+    </html>

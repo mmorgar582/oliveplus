@@ -1,0 +1,257 @@
+.contenedor-principal {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem 1rem;
+    padding-top: 8rem;
+    background: linear-gradient(180deg, #f4efe3 0%, #ffffff 100%);
+}
+
+@media (max-width: 992px) {
+    .contenedor-principal {
+        padding-top: 7rem;
+    }
+}
+
+@media (max-width: 576px) {
+    .contenedor-principal {
+        padding-top: 5.5rem;
+    }
+}
+
+a,
+a:link,
+a:visited,
+a:hover,
+a:focus,
+a:active {
+    text-decoration: none !important;
+    text-decoration-line: none !important;
+    color: inherit;
+}
+
+.tarjeta-formulario {
+    width: 100%;
+    max-width: 440px;
+    background: #ffffff;
+    border-radius: 24px;
+    padding: 2.5rem;
+    padding-top: 4.5rem;
+    position: relative;
+    box-shadow: 0 30px 80px rgba(47, 61, 38, 0.08);
+    border: 1px solid rgba(93, 122, 43, 0.12);
+}
+
+/* Estilo del boton "Volver al inicio" */
+.back-home-wrapper {
+    position: absolute;
+    top: 1.2rem;
+    left: 1.2rem;
+    z-index: 2;
+}
+
+.back-home-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.55rem 0.85rem;
+    background: rgba(93, 122, 43, 0.08);
+    color: #3c4a31;
+    border-radius: 999px;
+    border: 1px solid rgba(93, 122, 43, 0.18);
+    font-size: 0.95rem;
+    font-weight: 600;
+    transition: transform 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.back-home-btn:hover,
+.back-home-btn:focus-visible {
+    background: rgba(93, 122, 43, 0.16);
+    transform: translateY(-1px);
+    box-shadow: 0 12px 28px rgba(93, 122, 43, 0.14);
+}
+
+.back-home-icon {
+    font-size: 1rem;
+}
+
+@media (max-width: 520px) {
+    .tarjeta-formulario {
+        padding-top: 3.5rem;
+    }
+
+    .back-home-wrapper {
+        position: static;
+        margin-bottom: 1rem;
+    }
+
+    .back-home-btn {
+        width: fit-content;
+    }
+}
+
+.encabezado-tarjeta {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.encabezado-tarjeta h1 {
+    font-size: 2rem;
+    margin-bottom: 0.25rem;
+    color: #253028;
+}
+
+.encabezado-tarjeta p {
+    color: #5b6c51;
+    font-size: 0.97rem;
+}
+
+.grupo-formulario {
+    margin-bottom: 1.25rem;
+}
+
+.grupo-formulario label {
+    display: block;
+    margin-bottom: 0.6rem;
+    font-weight: 600;
+    color: #31402a;
+}
+
+.grupo-formulario input {
+    width: 100%;
+    padding: 0.95rem 1rem;
+    border: 1px solid #d6d1c1;
+    border-radius: 14px;
+    background: #fbfaf7;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.grupo-formulario input:focus {
+    outline: none;
+    border-color: #5d7a2b;
+    box-shadow: 0 0 0 4px rgba(93, 122, 43, 0.12);
+}
+
+.boton-principal {
+    width: 100%;
+    padding: 0.95rem 1rem;
+    background-color: #5d7a2b;
+    color: #ffffff;
+    border: none;
+    border-radius: 14px;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.boton-principal:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 16px 30px rgba(93, 122, 43, 0.2);
+}
+
+.enlace-registro {
+    margin-top: 1.5rem;
+    text-align: center;
+    color: #6b704f;
+}
+
+.enlace-registro a {
+    color: #5d7a2b;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.enlace-registro a:hover {
+    text-decoration: none;
+}
+
+.mensaje {
+    margin-top: 1rem;
+    padding: 0.9rem 1rem;
+    border-radius: 12px;
+    font-size: 0.95rem;
+}
+
+.mensaje-exito {
+    background-color: #d4edda;
+    color: #155724;
+    border: 1px solid #c3e6cb;
+}
+
+.mensaje-error {
+    background-color: #f8d7da;
+    color: #721c24;
+    border: 1px solid #f5c6cb;
+}
+
+.mensaje-info {
+    background-color: #d1ecf1;
+    color: #0c5460;
+    border: 1px solid #bee5eb;
+}
+
+/* Ajustes responsive para imagenes y svg */
+
+img,
+svg {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+.tarjeta-formulario {
+    overflow: hidden;
+}
+
+.grupo-formulario input {
+    font-size: 16px;
+}
+
+@media (max-width: 768px) {
+
+    .contenedor-principal {
+        padding: 1.5rem 1rem;
+    }
+
+    .tarjeta-formulario {
+        padding: 2rem 1.5rem;
+        padding-top: 4rem;
+        border-radius: 20px;
+    }
+
+    .encabezado-tarjeta h1 {
+        font-size: 1.7rem;
+    }
+
+    .encabezado-tarjeta p {
+        font-size: 0.92rem;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .tarjeta-formulario {
+        padding: 1.6rem 1.2rem;
+        padding-top: 3.8rem;
+    }
+
+    .grupo-formulario input {
+        padding: 0.85rem 0.9rem;
+    }
+
+    .boton-principal {
+        padding: 0.85rem;
+    }
+
+    .back-home-btn {
+        font-size: 0.88rem;
+    }
+}
+
+/* Este archivo contiene estilos para las pantallas de autenticacion
+    - incluye reglas para login y registro
+    - mantiene la tarjeta centrada y ajustes responsive
+    - no tocar sin probar en distintas resoluciones
+*/
